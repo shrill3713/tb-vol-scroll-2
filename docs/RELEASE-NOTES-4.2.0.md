@@ -1,11 +1,11 @@
-# 4.2.0 RC2
+# 4.2.0
 
 - Six interface languages: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Russian.
 - ALT + scroll adjusts volume in 1% steps, enabled by default. Saved settings are preserved.
 
 Download the ZIP, extract it, and run `tb-vol-scroll-2.exe`.
 
-Requires Windows 11 and .NET Framework 4.8.1. Pre-release; Windows testing is ongoing.
+Requires Windows 11 and .NET Framework 4.8.1. Translations are awaiting human review.
 
 <details>
 <summary>简体中文</summary>
@@ -15,7 +15,7 @@ Requires Windows 11 and .NET Framework 4.8.1. Pre-release; Windows testing is on
 
 下载 ZIP，解压后运行 `tb-vol-scroll-2.exe`。
 
-需要 Windows 11 和 .NET Framework 4.8.1。此为预发布版本，Windows 测试仍在进行。
+需要 Windows 11 和 .NET Framework 4.8.1。翻译仍待人工审核。
 
 </details>
 
@@ -27,7 +27,7 @@ Requires Windows 11 and .NET Framework 4.8.1. Pre-release; Windows testing is on
 
 下載 ZIP，解壓縮後執行 `tb-vol-scroll-2.exe`。
 
-需要 Windows 11 與 .NET Framework 4.8.1。此為預先發行版本，Windows 測試仍在進行。
+需要 Windows 11 與 .NET Framework 4.8.1。翻譯仍待人工審閱。
 
 </details>
 
@@ -39,7 +39,7 @@ Requires Windows 11 and .NET Framework 4.8.1. Pre-release; Windows testing is on
 
 ZIPをダウンロードして展開し、`tb-vol-scroll-2.exe` を実行してください。
 
-Windows 11 と .NET Framework 4.8.1 が必要です。プレリリース版です。Windowsでのテストは継続中です。
+Windows 11 と .NET Framework 4.8.1 が必要です。翻訳は人による確認待ちです。
 
 </details>
 
@@ -51,7 +51,7 @@ Windows 11 と .NET Framework 4.8.1 が必要です。プレリリース版で�
 
 ZIP을 다운로드하고 압축을 푼 뒤 `tb-vol-scroll-2.exe`를 실행하세요.
 
-Windows 11과 .NET Framework 4.8.1이 필요합니다. 사전 출시 버전이며 Windows 테스트가 진행 중입니다.
+Windows 11과 .NET Framework 4.8.1이 필요합니다. 번역은 사람의 검토를 기다리고 있습니다.
 
 </details>
 
@@ -63,6 +63,6 @@ Windows 11과 .NET Framework 4.8.1이 필요합니다. 사전 출시 버전이�
 
 Скачайте ZIP, распакуйте и запустите `tb-vol-scroll-2.exe`.
 
-Требуются Windows 11 и .NET Framework 4.8.1. Предварительный выпуск; тестирование в Windows продолжается.
+Требуются Windows 11 и .NET Framework 4.8.1. Переводы ожидают проверки человеком.
 
 </details>
