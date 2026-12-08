@@ -107,6 +107,7 @@
     </Compile>
     <Compile Include="Classes\Globals.cs" />
     <Compile Include="Classes\Handlers\AudioHandler.cs" />
+    <Compile Include="Classes\Handlers\DeviceNavigation.cs" />
     <Compile Include="Classes\ControlsEx\FormShadowEx.cs" />
     <Compile Include="Classes\Enums.cs" />
     <Compile Include="Classes\Handlers\UpdateHandler.cs" />

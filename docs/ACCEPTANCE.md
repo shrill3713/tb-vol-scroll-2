@@ -17,7 +17,7 @@ On Intel, expect `Process architecture: x64`; on Windows ARM, expect `Process ar
 
 - Start from the extracted folder with no installed development tools. Confirm startup, tray menu, and clean exit.
 - Confirm the settings path in diagnostics belongs to tb-vol-scroll-2. Existing original-app preferences must remain untouched; the fork begins with defaults.
-- Scroll over the taskbar to change volume. Enable and check Ctrl mute/unmute, Alt precise mode, and Shift device switching. Check the normal step, precise threshold, inverted scrolling, and hidden-taskbar option.
+- Scroll over the taskbar to change volume. Enable and check Ctrl mute/unmute, Alt precise mode, and Shift device switching (including first/last device and a single-device list). Check the normal step, precise threshold, inverted scrolling, and hidden-taskbar option.
 - Test playback-device list/default selection, volume slider/meter, Windows mixer, trayless launch, normal restart, and administrator restart.
 - Test status-bar/tray appearance, font and color selection, primary and secondary taskbars where available, and pointer positioning.
 - Apply each of the six languages. Check tray menu, configuration, font picker, playback-device list, volume popup, and update dialog. Confirm no unexpected English application text, missing glyphs, overlaps, or clipped labels at 100%, 150%, and 200% display scaling; restart as needed after changing system scaling.
