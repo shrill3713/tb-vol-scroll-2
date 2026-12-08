@@ -25,7 +25,7 @@ Also works when your PC is connected to a large TV via HDMI.
 
 Right-click the tray icon for playback devices, volume mixer, volume slider, and appearance settings.
 
-Choose from six interface languages in **Options → Configuration → Language**, then click **Apply**.
+Choose from six interface languages in **Options → Configuration → Language**, then click **Apply**. Translations are awaiting human review.
 
 ### Download and requirements
 

@@ -1,4 +1,4 @@
-name: Build multilingual candidate
+name: Build multilingual release
 
 on:
   push:
@@ -35,12 +35,12 @@ jobs:
           if ($report -notmatch 'Process architecture: x64' -or $report -notmatch 'Native execution: True') {
             throw 'Expected native x64 execution'
           }
-      - name: Package portable candidate and verify AnyCPU flags
+      - name: Package portable release and verify AnyCPU flags
         shell: pwsh
         run: ./scripts/Package.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: tb-vol-scroll-2-4.2.0-candidate
+          name: tb-vol-scroll-2-4.2.0
           path: |
             artifacts/*.zip
             artifacts/*.sha256

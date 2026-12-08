@@ -56,24 +56,44 @@ New-Item $stage -ItemType Directory -Force | Out-Null
 # Dependencies and translations are embedded by Costura/the application build.
 # Standalone Windows checks cover startup, settings, languages, and audio handlers.
 Copy-Item $exe -Destination $stage
-Copy-Item LICENSE, README.md, THIRD-PARTY-NOTICES.md -Destination $stage
-Copy-Item licenses -Destination $stage -Recurse
-$packageLicenses = Join-Path $stage 'licenses/NuGet'
-New-Item $packageLicenses -ItemType Directory -Force | Out-Null
-Get-ChildItem packages -Directory | ForEach-Object {
+# Keep the distribution minimal while retaining complete notices and attribution.
+$noticeSections = [Collections.Generic.List[string]]::new()
+$noticeSections.Add("tb-vol-scroll-2 - Licenses and attribution notices")
+$noticePaths = @('THIRD-PARTY-NOTICES.md', 'LICENSE') + @(
+    Get-ChildItem licenses -File -Recurse | Sort-Object FullName | ForEach-Object { $_.FullName }
+)
+foreach ($path in $noticePaths) {
+    $noticeSections.Add("=== $([IO.Path]::GetFileName($path)) ===`n`n" + [IO.File]::ReadAllText((Resolve-Path $path).ProviderPath))
+}
+Get-ChildItem packages -Directory | Sort-Object Name | ForEach-Object {
     $package = $_
     Get-ChildItem $package.FullName -File -Recurse | Where-Object { $_.Name -match '^(LICENSE|NOTICE|THIRD.PARTY)' } |
-        ForEach-Object { Copy-Item $_.FullName (Join-Path $packageLicenses ($package.Name + '-' + $_.Name)) }
+        Sort-Object FullName | ForEach-Object {
+            $noticeSections.Add("=== $($package.Name)/$($_.Name) ===`n`n" + [IO.File]::ReadAllText($_.FullName))
+        }
 }
+[IO.File]::WriteAllText(
+    (Join-Path (Resolve-Path $stage).ProviderPath 'LICENSES.txt'),
+    ($noticeSections -join "`n`n"),
+    [Text.UTF8Encoding]::new($false)
+)
 $commit = $SourceCommit
 if (!$commit) {
     $commit = git rev-parse HEAD
     if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source commit' }
 }
-"Source commit: $commit`nVersion: 4.2.0`nAnyCPU, Prefer32Bit=false; native runtime acceptance required." |
+"Source commit: $commit`nVersion: 4.2.0`nAnyCPU, Prefer32Bit=false." |
     Set-Content (Join-Path $OutputDirectory 'tb-vol-scroll-2-4.2.0-build-info.txt') -Encoding utf8
 $zip = Join-Path $OutputDirectory 'tb-vol-scroll-2-4.2.0-portable.zip'
 Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $zip).ProviderPath)
+try {
+    $entries = @($archive.Entries | ForEach-Object { $_.FullName } | Sort-Object)
+    if (($entries -join ',') -cne 'LICENSES.txt,tb-vol-scroll-2.exe') {
+        throw "Unexpected package contents: $($entries -join ', ')"
+    }
+} finally { $archive.Dispose() }
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
 "$hash  $([IO.Path]::GetFileName($zip))" | Set-Content "$zip.sha256" -Encoding ascii
 Write-Output $zip
