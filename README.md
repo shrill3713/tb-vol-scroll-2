@@ -1,36 +1,44 @@
-# tb-vol-scroll-2 — Multilingual
+# tb-vol-scroll-2
 
-[English](README.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Русский](docs/README.ru.md)
+Simplest and quickest way to adjust volume on Windows.
 
-An unofficial multilingual continuation of [dvingerh/tb-vol-scroll](https://github.com/dvingerh/tb-vol-scroll). Control audio by scrolling over the Windows taskbar.
+A simple, customizable utility that lets you adjust volume by scrolling the mouse wheel while your cursor is over the Windows taskbar.
 
-## Download and requirements
+### Functionality
 
-**[Downloads and candidate builds](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows acceptance checklist](docs/ACCEPTANCE.md) · [4.2.0 release notes](docs/RELEASE-NOTES-4.2.0.md)
+With your cursor over the taskbar:
 
-Version 4.2.0 is a candidate until Intel and ARM acceptance testing passes. Native x64 and ARM64 are release targets; compilation alone does not verify support.
+- **Scroll up/down:** Adjust volume in 5% steps.
+- **ALT + scroll up/down:** Adjust volume in 1% steps.
+- **CTRL + scroll down/up:** Mute/unmute.
+- **SHIFT + scroll up/down:** Switch playback devices.
 
-Requires **Windows 11 and .NET Framework 4.8.1**. Download the portable ZIP, extract all files to a writable folder, and run **`tb-vol-scroll-2.exe`**. Keep its companion files together. Close the original app before running this fork. No installer is needed.
+ALT is enabled by default. Enable CTRL and SHIFT in Configuration. Volume steps are customizable; below 10%, scrolling uses 1% steps by default.
 
-## Use
+Also works when your PC is connected to a large TV via HDMI.
 
-- Scroll over the taskbar to adjust volume.
-- **Alt + scroll** adjusts volume in 1% steps and is enabled by default. Enable optional **Ctrl** mute/unmute and **Shift** device switching in Configuration. Saved preferences are preserved; enable Alt once if it was previously saved as disabled.
-- Right-click the tray icon for playback devices, Windows volume mixer, volume slider, and appearance/behavior settings.
-- For launch at sign-in, use **Options → Open Startup Directory** and create a shortcut to the extracted executable. The `trayless` argument hides the tray icon.
+### Volume control
 
-## Languages
+![Original volume-control animation](https://raw.githubusercontent.com/dvingerh/tb-vol-scroll/master/Images/gif_volumebar.gif)
 
-Open **Options → Configuration → Language**, select **English, 简体中文, 繁體中文, 日本語, 한국어, or Русский**, then click **Apply**. Open application controls refresh immediately and the choice is saved. Unapplied changes are discarded when closing; Restore defaults selects English after Apply. Missing, blank, or unsupported translations fall back to English.
+### Settings
 
-Device/font names and Windows-owned dialogs follow Windows. Translations are drafts; wording corrections are welcome.
+Right-click the tray icon for playback devices, volume mixer, volume slider, and appearance settings.
 
-## Settings and updates
+Choose from six interface languages in **Options → Configuration → Language**, then click **Apply**.
 
-This fork uses separate settings and starts with defaults. It does not import or alter the original app’s preferences. **Check For Updates** contacts only this fork’s GitHub stable releases when requested. Updates are manual: open the release page, close the app, and replace the extracted files. No executable is downloaded or replaced by the app. Offline checks leave normal operation available.
+### Download and requirements
 
-## Credits
+[Download the portable ZIP](https://github.com/shrill3713/tb-vol-scroll-2/releases).
 
-Original application: **Dirk Vingerhoeds**. Retains the [MIT license](LICENSE) and upstream history. Thanks to [Taskbar.cs by Franz Alex Gaisie-Essilfie](https://gist.github.com/franzalex/e747e6b318ab8f328aa02301f25ec534) and [CustomFontDialog by umaranis](https://github.com/umaranis/CustomFontDialog). Bundled AudioSwitcher and MouseKeyHook retain their respective notices in the distribution.
+Requires **Windows 11 and .NET Framework 4.8.1**.
 
-[Build and translation contribution instructions](docs/DEVELOPMENT.md).
+Volume control works offline. An internet connection is only needed when you manually check for updates.
+
+Extract the ZIP and run `tb-vol-scroll-2.exe`. Close the original app first. No installation needed.
+
+### Credits
+
+Unofficial multilingual continuation of [tb-vol-scroll](https://github.com/dvingerh/tb-vol-scroll) by **Dirk Vingerhoeds**, under the [MIT license](LICENSE).
+
+Thanks to Franz Alex Gaisie-Essilfie for [Taskbar.cs](https://gist.github.com/franzalex/e747e6b318ab8f328aa02301f25ec534) and umaranis for [CustomFontDialog](https://github.com/umaranis/CustomFontDialog).

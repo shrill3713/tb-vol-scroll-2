@@ -1,9 +1,13 @@
-param([string]$BuildDirectory = 'bin/Release', [string]$OutputDirectory = 'artifacts')
+param(
+    [string]$BuildDirectory = 'bin/Release',
+    [string]$OutputDirectory = 'artifacts',
+    [string]$SourceCommit = ''
+)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 function Assert-AnyCpu([string]$Path) {
-    $stream = [IO.File]::OpenRead((Resolve-Path $Path))
+    $stream = [IO.File]::OpenRead((Resolve-Path $Path).ProviderPath)
     $reader = [IO.BinaryReader]::new($stream)
     try {
         $stream.Position = 0x3c
@@ -43,17 +47,17 @@ function Assert-AnyCpu([string]$Path) {
 $exe = Join-Path $BuildDirectory 'tb-vol-scroll-2.exe'
 Assert-AnyCpu $exe
 Get-ChildItem $BuildDirectory -Filter '*.dll' | ForEach-Object { Assert-AnyCpu $_.FullName }
-if (!(Test-Path "$exe.config")) { throw 'Executable configuration missing' }
-if ([Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path $exe)).FileVersion -ne '4.2.0.0') {
+if ([Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path $exe).ProviderPath).FileVersion -ne '4.2.0.0') {
     throw 'Unexpected release version'
 }
 $stage = Join-Path $OutputDirectory 'tb-vol-scroll-2-4.2.0'
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item $stage -ItemType Directory -Force | Out-Null
-Get-ChildItem $BuildDirectory -File | Where-Object { $_.Extension -in '.exe', '.dll', '.config' } |
-    Copy-Item -Destination $stage
+# Dependencies and translations are embedded by Costura/the application build.
+# Standalone Windows checks cover startup, settings, languages, and audio handlers.
+Copy-Item $exe -Destination $stage
 Copy-Item LICENSE, README.md, THIRD-PARTY-NOTICES.md -Destination $stage
-Copy-Item docs, licenses -Destination $stage -Recurse
+Copy-Item licenses -Destination $stage -Recurse
 $packageLicenses = Join-Path $stage 'licenses/NuGet'
 New-Item $packageLicenses -ItemType Directory -Force | Out-Null
 Get-ChildItem packages -Directory | ForEach-Object {
@@ -61,10 +65,13 @@ Get-ChildItem packages -Directory | ForEach-Object {
     Get-ChildItem $package.FullName -File -Recurse | Where-Object { $_.Name -match '^(LICENSE|NOTICE|THIRD.PARTY)' } |
         ForEach-Object { Copy-Item $_.FullName (Join-Path $packageLicenses ($package.Name + '-' + $_.Name)) }
 }
-$commit = git rev-parse HEAD
-if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source commit' }
+$commit = $SourceCommit
+if (!$commit) {
+    $commit = git rev-parse HEAD
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source commit' }
+}
 "Source commit: $commit`nVersion: 4.2.0`nAnyCPU, Prefer32Bit=false; native runtime acceptance required." |
-    Set-Content (Join-Path $stage 'BUILD-INFO.txt') -Encoding utf8
+    Set-Content (Join-Path $OutputDirectory 'tb-vol-scroll-2-4.2.0-build-info.txt') -Encoding utf8
 $zip = Join-Path $OutputDirectory 'tb-vol-scroll-2-4.2.0-portable.zip'
 Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
