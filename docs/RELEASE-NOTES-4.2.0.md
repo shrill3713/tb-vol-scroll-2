@@ -4,6 +4,7 @@ Candidate: native Windows acceptance on Intel and ARM is pending. This is an uno
 
 ## English
 
+- RC2: Alt + scroll fine tuning (1% steps) is enabled by default and by Restore defaults. Existing saved preferences are preserved.
 - Adds English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Russian UI choices with saved selection and English fallback. Draft translations welcome corrections.
 - Targets native x64 and ARM64 on Windows 11 with .NET Framework 4.8.1. Fixes pointer-sized Windows interop; native execution requires acceptance results.
 - Preserves taskbar volume scrolling, optional Ctrl/Alt/Shift actions, device selection, tray icon, and appearance settings.
@@ -13,6 +14,7 @@ Candidate: native Windows acceptance on Intel and ARM is pending. This is an uno
 
 ## 简体中文
 
+- RC2：Alt + 滚轮以 1% 为单位精细调节，默认启用，恢复默认值时也启用。保留已保存的偏好设置。
 - 提供英语、简体中文、繁体中文、日语、韩语和俄语界面，保存语言选择，缺失翻译回退为英语。翻译为草稿，欢迎修正。
 - 目标为 Windows 11 上的原生 x64 和 ARM64，需要 .NET Framework 4.8.1。修复指针大小相关的 Windows 调用；原生运行仍需验收。
 - 保留任务栏音量滚动、可选 Ctrl/Alt/Shift 操作、设备选择、托盘图标和外观设置。
@@ -22,6 +24,7 @@ Candidate: native Windows acceptance on Intel and ARM is pending. This is an uno
 
 ## 繁體中文
 
+- RC2：Alt + 滾輪以 1% 為單位精細調整，預設啟用，還原預設值時也啟用。保留已儲存的偏好設定。
 - 提供英語、簡體中文、繁體中文、日語、韓語與俄語介面，儲存語言選擇，缺漏翻譯回退為英語。翻譯為草稿，歡迎修正。
 - 目標為 Windows 11 上的原生 x64 與 ARM64，需要 .NET Framework 4.8.1。修正指標大小相關的 Windows 呼叫；原生執行仍須驗收。
 - 保留工作列音量捲動、選用 Ctrl/Alt/Shift 操作、裝置選擇、系統匣圖示及外觀設定。
@@ -31,6 +34,7 @@ Candidate: native Windows acceptance on Intel and ARM is pending. This is an uno
 
 ## 日本語
 
+- RC2: Alt + ホイールの 1% 刻み調整を既定で有効にしました。既定値への復元でも有効になります。保存済みの設定は維持されます。
 - 英語、簡体字中国語、繁体字中国語、日本語、韓国語、ロシア語に対応。選択を保存し、翻訳がない場合は英語を使います。翻訳は草案で、修正を歓迎します。
 - Windows 11 のネイティブ x64・ARM64 を対象とし、.NET Framework 4.8.1 が必要です。ポインターサイズに関する Windows 呼び出しを修正しました。ネイティブ実行は動作確認待ちです。
 - 音量スクロール、任意の Ctrl/Alt/Shift 操作、デバイス選択、トレイアイコン、外観設定を維持します。
@@ -40,6 +44,7 @@ Candidate: native Windows acceptance on Intel and ARM is pending. This is an uno
 
 ## 한국어
 
+- RC2: Alt + 스크롤의 1% 단위 조절을 기본으로 켰습니다. 기본값 복원 시에도 켜집니다. 저장된 설정은 유지됩니다.
 - 영어, 간체 중국어, 번체 중국어, 일본어, 한국어, 러시아어를 제공합니다. 선택을 저장하며 누락된 번역은 영어로 표시합니다. 번역은 초안이며 수정을 환영합니다.
 - Windows 11의 네이티브 x64 및 ARM64를 목표로 하며 .NET Framework 4.8.1이 필요합니다. 포인터 크기 관련 Windows 호출을 수정했습니다. 네이티브 실행은 검증 대기 중입니다.
 - 음량 스크롤, 선택적 Ctrl/Alt/Shift 동작, 장치 선택, 트레이 아이콘 및 모양 설정을 유지합니다.
@@ -49,6 +54,7 @@ Candidate: native Windows acceptance on Intel and ARM is pending. This is an uno
 
 ## Русский
 
+- RC2: точная регулировка Alt + прокрутка с шагом 1% включена по умолчанию и при сбросе настроек. Сохранённые предпочтения сохраняются.
 - Добавлены английский, упрощённый и традиционный китайский, японский, корейский и русский языки. Выбор сохраняется; отсутствующие переводы заменяются английским. Переводы предварительные, исправления приветствуются.
 - Цель — нативное выполнение x64 и ARM64 на Windows 11 с .NET Framework 4.8.1. Исправлены вызовы Windows с неверным размером указателей; нативная работа ожидает проверки.
 - Сохранены регулировка колёсиком, необязательные действия Ctrl/Alt/Shift, выбор устройств, значок в трее и оформление.

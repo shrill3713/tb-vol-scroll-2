@@ -418,7 +418,7 @@ namespace tb_vol_scroll.Forms
 
             CtrlHotkeyCheckBox.Checked = false;
             ShiftHotkeyCheckBox.Checked = false;
-            AltHotkeyCheckBox.Checked = false;
+            AltHotkeyCheckBox.Checked = true;
 
             IgnoreTaskbarVisibilityCheckBox.Checked = false;
             InvertScrollingDirectionCheckBox.Checked = false;

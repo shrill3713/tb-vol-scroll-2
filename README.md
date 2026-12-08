@@ -15,7 +15,7 @@ Requires **Windows 11 and .NET Framework 4.8.1**. Download the portable ZIP, ext
 ## Use
 
 - Scroll over the taskbar to adjust volume.
-- Enable the optional hotkeys in Configuration: **Ctrl** toggles mute, **Alt** enables precise scrolling, **Shift** switches playback devices.
+- **Alt + scroll** adjusts volume in 1% steps and is enabled by default. Enable optional **Ctrl** mute/unmute and **Shift** device switching in Configuration. Saved preferences are preserved; enable Alt once if it was previously saved as disabled.
 - Right-click the tray icon for playback devices, Windows volume mixer, volume slider, and appearance/behavior settings.
 - For launch at sign-in, use **Options → Open Startup Directory** and create a shortcut to the extracted executable. The `trayless` argument hides the tray icon.
 

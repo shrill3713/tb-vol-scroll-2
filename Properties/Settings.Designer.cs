@@ -229,7 +229,7 @@ namespace tb_vol_scroll.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool AltHotkeyEnabled {
             get {
                 return ((bool)(this["AltHotkeyEnabled"]));
