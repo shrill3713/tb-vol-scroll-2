@@ -84,6 +84,14 @@ internal static class LocalizationChecks
         Check(UpdateHandler.ParseRelease("{}", current).Status == UpdateStatus.Failed, "Missing fields");
         Check(UpdateHandler.ParseRelease("invalid", current).Status == UpdateStatus.Failed, "Malformed response");
         Check(UpdateHandler.ParseRelease("{\"tag_name\":\"v9.0.0\",\"draft\":false,\"prerelease\":true}", current).Status == UpdateStatus.Failed, "Exclude prerelease flag");
-        Console.WriteLine("Passed " + checks + " localization checks.");
+        Check(DeviceNavigation.NextIndex(0, 0, true) == -1, "No devices");
+        Check(DeviceNavigation.NextIndex(-1, 2, true) == -1, "Missing default device");
+        Check(DeviceNavigation.NextIndex(0, 1, true) == -1, "Single device forward boundary");
+        Check(DeviceNavigation.NextIndex(0, 1, false) == -1, "Single device backward boundary");
+        Check(DeviceNavigation.NextIndex(1, 2, true) == -1, "Last device forward boundary");
+        Check(DeviceNavigation.NextIndex(0, 2, false) == -1, "First device backward boundary");
+        Check(DeviceNavigation.NextIndex(0, 2, true) == 1, "Next device");
+        Check(DeviceNavigation.NextIndex(1, 2, false) == 0, "Previous device");
+        Console.WriteLine("Passed " + checks + " localization, update, and device navigation checks.");
     }
 }

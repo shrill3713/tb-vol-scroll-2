@@ -1,4 +1,4 @@
-﻿using AudioSwitcher.AudioApi;
+using AudioSwitcher.AudioApi;
 using AudioSwitcher.AudioApi.CoreAudio;
 using AudioSwitcher.AudioApi.Observables;
 using System;
@@ -82,24 +82,12 @@ namespace tb_vol_scroll.Classes.Handlers
 
         public async Task ChangePlaybackDevice(MouseWheelDirection direction)
         {
-            if (AudioDevices.Count != 0)
-            {
-                int curDeviceIndex = AudioDevices.IndexOf(AudioController.DefaultPlaybackDevice);
-                CoreAudioDevice newAudioDevice = null;
-                switch (direction)
-                {
-                    case MouseWheelDirection.Up:
-                        if (curDeviceIndex != AudioDevices.Count)
-                            newAudioDevice = AudioDevices.ElementAt(curDeviceIndex + 1);
-                        break;
-                    case MouseWheelDirection.Down:
-                        if (curDeviceIndex != 0)
-                            newAudioDevice = AudioDevices.ElementAt(curDeviceIndex - 1);
-                        break;
-                }
-                if(newAudioDevice != null)
-                    await SetPlaybackDevice(newAudioDevice);
-            }
+            // Use one snapshot: devices can appear or disappear between property reads.
+            var devices = AudioDevices;
+            int currentIndex = devices.FindIndex(device => device.Id == AudioController.DefaultPlaybackDevice?.Id);
+            int nextIndex = DeviceNavigation.NextIndex(currentIndex, devices.Count, direction == MouseWheelDirection.Up);
+            if (nextIndex >= 0)
+                await SetPlaybackDevice(devices[nextIndex]);
         }
 
         public async void DeviceStateChanged(DeviceChangedArgs value)
