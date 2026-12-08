@@ -1,4 +1,5 @@
-﻿using System;
+﻿using tb_vol_scroll.Classes;
+using System;
 using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -13,6 +14,7 @@ namespace tb_vol_scroll.Classes.ControlsEx
         public FontList()
         {
             InitializeComponent();
+            Localization.Register(this, ApplyLanguage);
             Task.Run(() =>
             {
                 foreach (FontFamily f in FontFamily.Families)

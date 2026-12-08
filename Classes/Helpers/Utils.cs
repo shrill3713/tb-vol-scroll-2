@@ -31,14 +31,14 @@ namespace tb_vol_scroll.Classes.Helpers
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         public extern static bool DestroyIcon(IntPtr handle);
         [DllImport("user32.dll")]
-        public static extern bool SetWindowPos(int hWnd, int hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
         [DllImport("user32.dll")]
         public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
         [DllImport("User32.dll")]
         private static extern IntPtr MonitorFromPoint([In] Point pt, [In] uint dwFlags);
         [DllImport("Shcore.dll")]
 
-        private static extern IntPtr GetDpiForMonitor([In] IntPtr hmonitor, [In] int dpiType, [Out] out uint dpiX, [Out] out uint dpiY);
+        private static extern int GetDpiForMonitor([In] IntPtr hmonitor, [In] int dpiType, [Out] out uint dpiX, [Out] out uint dpiY);
 
         [DllImport("shell32", CharSet = CharSet.Unicode)]
         public static extern int ExtractIconEx(string lpszFile, int nIconIndex, out IntPtr phiconLarge, IntPtr phiconSmall, int nIcons);
@@ -58,7 +58,7 @@ namespace tb_vol_scroll.Classes.Helpers
         bool bRepaint);
 
         [DllImport("user32.dll")]
-        private extern static int SendMessage(IntPtr hWnd, uint msg, int wParam, int lParam);
+        private extern static IntPtr SendMessage(IntPtr hWnd, uint msg, UIntPtr wParam, IntPtr lParam);
         
         [DllImport("uxtheme.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
         public static extern int SetWindowTheme(IntPtr hwnd, string pszSubAppName, string pszSubIdList);
@@ -95,7 +95,7 @@ namespace tb_vol_scroll.Classes.Helpers
 
         public static void AvoidControlFocus(IntPtr handle)
         {
-            SendMessage(handle, 0x0128, MakeParam(1, 0x1), 0);
+            SendMessage(handle, 0x0128, new UIntPtr((uint)MakeParam(1, 0x1)), IntPtr.Zero);
         }
         public static Size GetWindowSize(IntPtr hWnd)
         {
@@ -108,7 +108,7 @@ namespace tb_vol_scroll.Classes.Helpers
         }
         public static void ShowFormWithoutFocus(Form form)
         {
-            SetWindowPos(form.Handle.ToInt32(), -1, form.Left, form.Top, form.Width, form.Height, 0x0010);
+            SetWindowPos(form.Handle, new IntPtr(-1), form.Left, form.Top, form.Width, form.Height, 0x0010);
             ShowWindow(form.Handle, 4);
         }
 
@@ -355,7 +355,7 @@ namespace tb_vol_scroll.Classes.Helpers
                 while (!hasWindow)
                 {
                     IntPtr tempHandle = sndvolProc.MainWindowHandle;
-                    if (tempHandle.ToInt32() != 0)
+                    if (tempHandle != IntPtr.Zero)
                     {
                         windowHandle = tempHandle;
                         hasWindow = true;

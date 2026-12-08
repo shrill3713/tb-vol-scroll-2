@@ -1,4 +1,4 @@
-﻿
+
 
 using System.Windows.Forms;
 using tb_vol_scroll.Classes.ControlsExt;
@@ -133,7 +133,7 @@ namespace tb_vol_scroll.Forms
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Audio Playback Devices (tb-vol-scroll)";
+            this.Text = "Audio Playback Devices (tb-vol-scroll-2 — Multilingual)";
             this.Deactivate += new System.EventHandler(this.AudioPlaybackDevicesForm_Deactivate);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.AudioPlaybackDevicesForm_FormClosing);
             this.Shown += new System.EventHandler(this.AudioPlaybackDevicesForm_Shown);

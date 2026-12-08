@@ -13,12 +13,50 @@ namespace tb_vol_scroll.Forms
         public ConfigurationForm()
         {
             InitializeComponent();
+            InitializeLanguageSelector();
+            Localization.PrepareDialog(this);
+            Localization.Register(this, ApplyLanguage);
         }
 
         private FontDialogForm fontPickerDialog;
         private Font statusBarFont;
         private Font trayIconFont;
         private bool isShowingDialog = false;
+        private bool isApplyingLanguage;
+
+        private TabPage languageTab;
+        private Label languageLabel;
+        private Label languageHelp;
+        private ComboBox languageSelector;
+
+        private void InitializeLanguageSelector()
+        {
+            languageTab = new TabPage();
+            languageLabel = new Label { AutoSize = true };
+            languageHelp = new Label { AutoSize = true, MaximumSize = new Size(480, 0) };
+            languageSelector = new ComboBox
+            {
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Width = 240,
+                AccessibleName = "Language / 语言 / 語言 / 言語 / 언어 / Язык"
+            };
+            languageSelector.Items.AddRange(Localization.LanguageNames);
+            languageSelector.SelectedIndex = Array.IndexOf(Localization.LanguageCodes, Localization.Language);
+            languageSelector.SelectedIndexChanged += OnSettingsChanged;
+            var layout = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                AutoScroll = true,
+                Padding = new Padding(12)
+            };
+            layout.Controls.Add(languageLabel);
+            layout.Controls.Add(languageSelector);
+            layout.Controls.Add(languageHelp);
+            languageTab.Controls.Add(layout);
+            ConfigurationTabControl.TabPages.Add(languageTab);
+        }
 
         private readonly ColorDialog colorPickerDialog = new ColorDialog
         {
@@ -122,6 +160,7 @@ namespace tb_vol_scroll.Forms
 
         private void OnSettingsChanged(object sender, EventArgs e)
         {
+            if (isApplyingLanguage) return;
             ApplyConfigurationButton.Enabled = true;
             RestoreDefaultsButton.Enabled = true;
             
@@ -173,8 +212,11 @@ namespace tb_vol_scroll.Forms
             Settings.Default.StatusBarTextColorIsGradient = StatusBarTextColorGradientCheckBox.Checked;
             #endregion
 
+            Settings.Default.InterfaceLanguage = Localization.LanguageCodes[languageSelector.SelectedIndex];
             Settings.Default.Save();
-            Globals.MainForm.SetAppAppearances(Enums.ActionTriggerType.ConfigurationApplied);
+            Localization.SetLanguage(Settings.Default.InterfaceLanguage);
+            if (Globals.AudioAvailable)
+                Globals.MainForm.SetAppAppearances(Enums.ActionTriggerType.ConfigurationApplied);
             ApplyConfigurationButton.Enabled = false;
 
 
@@ -184,7 +226,7 @@ namespace tb_vol_scroll.Forms
         {
             if (ApplyConfigurationButton.Enabled == true && !isShowingDialog)
             {
-                DialogResult confirmLeave = MessageBox.Show("You have unsaved changes. Leave anyway?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                DialogResult confirmLeave = MessageBox.Show(Localization.Get("You have unsaved changes. Leave anyway?"), Localization.Get("Warning"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (confirmLeave == DialogResult.No)
                     e.Cancel = true;
             }
@@ -258,16 +300,16 @@ namespace tb_vol_scroll.Forms
             switch(TrayIconTextRenderingHintingComboBox.SelectedIndex)
             {
                 case 0:
-                    TrayIconTextRenderingHintingDescriptionLabel.Text = "Uses the default hinting";
+                    TrayIconTextRenderingHintingDescriptionLabel.Text = Localization.Get("Uses the default hinting");
                     break;
                 case 1:
-                    TrayIconTextRenderingHintingDescriptionLabel.Text = "Better on dark backgrounds";
+                    TrayIconTextRenderingHintingDescriptionLabel.Text = Localization.Get("Better on dark backgrounds");
                     break;
                 case 2:
-                    TrayIconTextRenderingHintingDescriptionLabel.Text = "Balanced";
+                    TrayIconTextRenderingHintingDescriptionLabel.Text = Localization.Get("Balanced");
                     break;
                 case 3:
-                    TrayIconTextRenderingHintingDescriptionLabel.Text = "Better on light backgrounds";
+                    TrayIconTextRenderingHintingDescriptionLabel.Text = Localization.Get("Better on light backgrounds");
                     break;
             }
         }
@@ -360,7 +402,7 @@ namespace tb_vol_scroll.Forms
 
 
             ToolTip tooltip = new ToolTip();
-            tooltip.SetToolTip(textLabel, "Click to close");
+            tooltip.SetToolTip(textLabel, Localization.Get("Click to close"));
 
             fontForm.ShowDialog();
             isShowingDialog = false;
@@ -368,6 +410,7 @@ namespace tb_vol_scroll.Forms
 
         private void RestoreDefaultsButton_Click(object sender, EventArgs e)
         {
+            languageSelector.SelectedIndex = 0;
             #region Behavior
             NormalVolumeStepNumericUpDown.Value = 5;
             PreciseVolumeThresholdNumericUpDown.Value = 10;

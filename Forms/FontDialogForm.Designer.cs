@@ -1,4 +1,4 @@
-﻿using tb_vol_scroll.Classes.ControlsEx;
+using tb_vol_scroll.Classes.ControlsEx;
 
 namespace tb_vol_scroll.Forms
 {
@@ -237,7 +237,7 @@ namespace tb_vol_scroll.Forms
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Select Font (tb-vol-scroll)";
+            this.Text = "Select Font (tb-vol-scroll-2 — Multilingual)";
             this.Load += new System.EventHandler(this.FontDialogForm_Load);
             this.FontSizePanel.ResumeLayout(false);
             this.ResumeLayout(false);

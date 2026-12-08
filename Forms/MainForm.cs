@@ -38,6 +38,7 @@ namespace tb_vol_scroll
         public MainForm()
         {
             InitializeComponent();
+            Localization.Register(this, ApplyLanguage);
             Globals.MainForm = this;
             if (!Globals.AppArgs.Contains("administrator") && !Utils.IsAdministrator() && Settings.Default.AutoRetryAdmin)
             {
@@ -48,17 +49,6 @@ namespace tb_vol_scroll
                 proc.StartInfo.Verb = "runas";
                 proc.StartInfo.Arguments = string.Join(" ", Globals.AppArgs.ToArray() );
                 Utils.HandleApplicationExit(proc);
-            }
-
-            if (Globals.AppArgs.Contains("updated"))
-            {
-                if (Settings.Default.UpgradeRequired)
-                {
-                    Settings.Default.Upgrade();
-                    Settings.Default.UpgradeRequired = false;
-                    Settings.Default.Save();
-                    ShowNotification("Update complete", $"Successfully updated {Application.ProductName} to version {Application.ProductVersion}.", ToolTipIcon.Info);
-                }
             }
 
             hideBarTimer.Tick += (s, e) => { SetBarVisibility(false); hideBarTimer.Stop(); };
@@ -98,28 +88,28 @@ namespace tb_vol_scroll
                         BarTextLabel.BackColor = Settings.Default.StatusBarColorIsGradient ? Utils.GetColorByPercentage(Globals.AudioHandler.FriendlyVolume) : Settings.Default.StatusBarColor;
                         break;
                     case ActionTriggerType.MuteToggleScroll:
-                        BarTextLabel.Text = $"{Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}: {(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? "Muted" : "Unmuted")}";
+                        BarTextLabel.Text = $"{Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}: {(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? Localization.Get("Muted") : Localization.Get("Unmuted"))}";
                         BarTextLabel.ForeColor = Color.Black;
                         BarTextLabel.BackColor = Color.SkyBlue;
                         Width = MinimumSize.Width + Utils.CalculateMinimumBarSize(BarTextLabel, BarTextLabel.Text).Width + Settings.Default.StatusBarWidthPadding;
                         break;
                     case ActionTriggerType.DeviceSwitchScroll:
                         int curDeviceIndex = Globals.AudioHandler.AudioDevices.IndexOf(Globals.AudioHandler.AudioController.DefaultPlaybackDevice) + 1;
-                        BarTextLabel.Text = $"({curDeviceIndex}/{Globals.AudioHandler.AudioDevices.Count}) {Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}: Active";
+                        BarTextLabel.Text = $"({curDeviceIndex}/{Globals.AudioHandler.AudioDevices.Count}) {Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}: {Localization.Get("Active")}";
                         BarTextLabel.ForeColor = Color.Black;
                         BarTextLabel.BackColor = Color.SkyBlue;
                         Width = MinimumSize.Width + Utils.CalculateMinimumBarSize(BarTextLabel, BarTextLabel.Text).Width + Settings.Default.StatusBarWidthPadding;
                         break;
                     case ActionTriggerType.InternalEvent:
                         TrayNotifyIcon.Icon = Utils.GenerateTrayIcon(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? "M" : Globals.AudioHandler.FriendlyVolume.ToString());
-                        TrayNotifyIcon.Text = $"{Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsBluetooth ? " (Bluetooth)" : "")}: {(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? "Muted" : Globals.AudioHandler.FriendlyVolume.ToString() + "%")}";
+                        TrayNotifyIcon.Text = GetTrayDescription();
                         break;
                     case ActionTriggerType.ConfigurationApplied:
                         Font = Settings.Default.StatusBarFontStyle;
                         MinimumSize = Utils.CalculateMinimumBarSize(BarTextLabel, "100%");
                         
                         TrayNotifyIcon.Icon = Utils.GenerateTrayIcon(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? "M" : Globals.AudioHandler.FriendlyVolume.ToString());
-                        TrayNotifyIcon.Text = $"{Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsBluetooth ? " (Bluetooth)" : "")}: {(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? "Muted" : Globals.AudioHandler.FriendlyVolume.ToString() + "%")}";
+                        TrayNotifyIcon.Text = GetTrayDescription();
                         Width = MinimumSize.Width + Globals.AudioHandler.FriendlyVolume + Settings.Default.StatusBarWidthPadding;
                         Height = MinimumSize.Height + Settings.Default.StatusBarHeightPadding;
                         Opacity = Settings.Default.StatusBarOpacity;
@@ -130,15 +120,15 @@ namespace tb_vol_scroll
                         AudioPlaybackDevicesMenuItem.Enabled = false;
                         VolumeSliderControlMenuItem.Enabled = false;
                         TrayNotifyIcon.Icon = Utils.GenerateTrayIcon("X");
-                        TrayNotifyIcon.Text = "Audio playback device unavailable";
-                        //ShowNotification("Audio playback device unavailable", $"Audio control has been disabled.", ToolTipIcon.Warning);
+                        TrayNotifyIcon.Text = Localization.Get("Audio playback device unavailable");
+                        //ShowNotification(Localization.Get("Audio playback device unavailable"), $"Audio control has been disabled.", ToolTipIcon.Warning);
                         break;
                     case ActionTriggerType.AudioEnabled:
                         Globals.InputHandler.InputEnabled = true;
                         AudioPlaybackDevicesMenuItem.Enabled = true;
                         VolumeSliderControlMenuItem.Enabled = true;
                         TrayNotifyIcon.Icon = Utils.GenerateTrayIcon("T");
-                        TrayNotifyIcon.Text = $"{Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsBluetooth ? " (Bluetooth)" : "")}: {(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? "Muted" : Globals.AudioHandler.FriendlyVolume.ToString() + "%")}";
+                        TrayNotifyIcon.Text = GetTrayDescription();
                         //ShowNotification("Audio playback device available", $"Audio control has been enabled.", ToolTipIcon.Info);
                         break;
                     case ActionTriggerType.Startup:
@@ -158,6 +148,15 @@ namespace tb_vol_scroll
                 Invalidate();
                 Update();
             });
+        }
+
+        private string GetTrayDescription()
+        {
+            var device = Globals.AudioHandler.AudioController.DefaultPlaybackDevice;
+            string state = device.IsMuted ? Localization.Get("Muted") : Globals.AudioHandler.FriendlyVolume + "%";
+            string text = $"{device.Name}{(device.IsBluetooth ? " (Bluetooth)" : "")}: {state}";
+            // NotifyIcon.Text is limited to 63 characters on .NET Framework.
+            return text.Length <= 63 ? text : text.Substring(0, 60) + "...";
         }
 
         public void ShowNotification(string title, string text, ToolTipIcon icon)
@@ -215,7 +214,7 @@ namespace tb_vol_scroll
             SetAppAppearances(ActionTriggerType.Startup);
             SetBarVisibility(false);
 
-            TitleLabelMenuItem.Text = $"{Application.ProductName} {Application.ProductVersion}";
+            TitleLabelMenuItem.Text = $"{Application.ProductName} — Multilingual {Application.ProductVersion}";
 
             Image uacImage = Utils.GetUacShield();
 

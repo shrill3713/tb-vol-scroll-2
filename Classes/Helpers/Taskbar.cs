@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -12,13 +12,13 @@ namespace tb_vol_scroll.Classes.Helpers
 
         #region DllImports
         [DllImport("user32.dll")]
-        private static extern int GetClassName(int hWnd, StringBuilder lpClassName, int nMaxCount);
+        private static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
 
         [DllImport("user32.dll")]
         private static extern bool GetWindowRect(IntPtr hWnd, out Rectangle rect);
 
         [DllImport("shell32.dll")]
-        private static extern IntPtr SHAppBarMessage(int dwMessage, out TaskbarData pData);
+        private static extern IntPtr SHAppBarMessage(uint dwMessage, ref TaskbarData pData);
 
         [DllImport("User32.dll", EntryPoint = "FindWindow", SetLastError = true)]
         private static extern IntPtr FindWindowByClassName(string lpClassName, IntPtr ZeroOnly);
@@ -60,7 +60,7 @@ namespace tb_vol_scroll.Classes.Helpers
             public uint uCallbackMessage;
             public TaskbarPosition uEdge;
             public Rectangle rect;
-            public int lParam;
+            public IntPtr lParam;
         }
 
 
@@ -87,7 +87,7 @@ namespace tb_vol_scroll.Classes.Helpers
             IntPtr window = WindowFromPoint(Cursor.Position);
             window = GetWindowRootOwner(window);
             StringBuilder classNameHolder = new StringBuilder(256);
-            GetClassName(window.ToInt32(), classNameHolder, 256);
+            GetClassName(window, classNameHolder, 256);
             string className = classNameHolder.ToString();
             IntPtr hWnd;
             if (screen.Primary)
@@ -112,7 +112,8 @@ namespace tb_vol_scroll.Classes.Helpers
         {
             get
             {
-                if (SHAppBarMessage(0x00000005, out TaskbarData taskbarData) != IntPtr.Zero)
+                var taskbarData = new TaskbarData { cbSize = (uint)Marshal.SizeOf(typeof(TaskbarData)) };
+                if (SHAppBarMessage(0x00000005, ref taskbarData) != IntPtr.Zero)
                     return taskbarData.uEdge;
                 else
                     return TaskbarPosition.Unknown;
