@@ -25,6 +25,18 @@ namespace tb_vol_scroll.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("en")]
+        public string InterfaceLanguage {
+            get {
+                return ((string)(this["InterfaceLanguage"]));
+            }
+            set {
+                this["InterfaceLanguage"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool IgnoreTaskbarVisibility {
             get {

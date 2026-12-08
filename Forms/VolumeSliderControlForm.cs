@@ -19,6 +19,7 @@ namespace tb_vol_scroll.Forms
         public VolumeSliderControlForm()
         {
             InitializeComponent();
+            Localization.Register(this, ApplyLanguage);
             new FormShadowEx().ApplyShadows(this);
             UpdateDeviceState();
         }
@@ -31,7 +32,7 @@ namespace tb_vol_scroll.Forms
                     {
                         if(updateVolumeQueue.Count == 0)
                             VolumeTrackBar.Value = Globals.AudioHandler.FriendlyVolume;
-                        VolumeLabel.Text = $"{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? ("Muted") : VolumeTrackBar.Value + "%")}";
+                        VolumeLabel.Text = $"{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? (Localization.Get("Muted")) : VolumeTrackBar.Value + "%")}";
      
                         Image iconImg = Utils.GetIconFromResource(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IconPath).ToBitmap();
                         if (Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted)
@@ -55,7 +56,7 @@ namespace tb_vol_scroll.Forms
                 Utils.InvokeIfRequired(this, () =>
                 {
                     AudioDeviceNameLabel.Text = $"{Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name}{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsBluetooth ? " (Bluetooth)" : "")}";
-                    VolumeLabel.Text = $"{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? ("Muted") : VolumeTrackBar.Value + "%")}";
+                    VolumeLabel.Text = $"{(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted ? (Localization.Get("Muted")) : VolumeTrackBar.Value + "%")}";
                     VolumeSliderTooltip.SetToolTip(AudioDeviceNameLabel, Globals.AudioHandler.AudioController.DefaultPlaybackDevice.Name);
                     Image iconImg = Utils.GetIconFromResource(Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IconPath).ToBitmap();
                     if (Globals.AudioHandler.AudioController.DefaultPlaybackDevice.IsMuted)

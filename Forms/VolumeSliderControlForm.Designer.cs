@@ -1,4 +1,4 @@
-﻿
+
 namespace tb_vol_scroll.Forms
 {
     partial class VolumeSliderControlForm
@@ -161,7 +161,7 @@ namespace tb_vol_scroll.Forms
             this.ShowInTaskbar = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = "Volume Slider Control (tb-vol-scroll)";
+            this.Text = "Volume Slider Control (tb-vol-scroll-2 — Multilingual)";
             this.TopMost = true;
             this.Activated += new System.EventHandler(this.VolumeSliderControlForm_Activated);
             this.Deactivate += new System.EventHandler(this.VolumeSliderControlForm_Deactivate);

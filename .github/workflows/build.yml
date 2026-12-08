@@ -1,0 +1,48 @@
+name: Build multilingual candidate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/setup-msbuild@v2
+      - uses: NuGet/setup-nuget@v2
+      - name: Check translations and stable release parsing
+        run: dotnet run --project Tests/LocalizationChecks.csproj
+      - name: Restore dependencies
+        run: nuget restore tb-vol-scroll.sln -NonInteractive
+      - name: Build Windows application
+        run: msbuild tb-vol-scroll.sln /p:Configuration=Release /m
+      - name: Verify native x64 startup
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path bin/Release/tb-vol-scroll-2.exe
+          $process = Start-Process $exe -ArgumentList '--diagnostics', 'runtime.txt' -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw 'Diagnostics failed' }
+          $report = Get-Content runtime.txt -Raw
+          Write-Output $report
+          if ($report -notmatch 'Process architecture: x64' -or $report -notmatch 'Native execution: True') {
+            throw 'Expected native x64 execution'
+          }
+      - name: Package portable candidate and verify AnyCPU flags
+        shell: pwsh
+        run: ./scripts/Package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tb-vol-scroll-2-4.2.0-candidate
+          path: |
+            artifacts/*.zip
+            artifacts/*.sha256
+            runtime.txt
+          if-no-files-found: error

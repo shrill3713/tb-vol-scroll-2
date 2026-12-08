@@ -1,84 +1,92 @@
-﻿using System;
-using System.Diagnostics;
+using System;
 using System.IO;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
+using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Xml.Linq;
-using System.Xml.XPath;
 
 namespace tb_vol_scroll.Classes.Handlers
 {
+    public enum UpdateStatus { Available, Current, NoReleases, Failed }
+
+    public sealed class UpdateCheckResult
+    {
+        public UpdateStatus Status { get; private set; }
+        public string LatestVersion { get; private set; }
+
+        public UpdateCheckResult(UpdateStatus status, string latestVersion = null)
+        {
+            Status = status;
+            LatestVersion = latestVersion;
+        }
+    }
+
     public static class UpdateHandler
     {
-        private readonly static string releasesApiUrl = "https://api.github.com/repos/dvingerh/tb-vol-scroll/releases";
-        private readonly static string tmpBatPath = Path.Combine(Path.GetTempPath(), "tmp.bat");
-        private readonly static string tmpExePath = Path.Combine(Path.GetTempPath(), "tmp.exe");
-        private readonly static string selfExe = Assembly.GetExecutingAssembly().Location;
-        private static WebClient dlClient;
-        private static string exeUrl;
-        private static string curVersion;
-        private static string latestVersion;
-        private static bool isPrerelease = false;
+        public const string ReleasesUrl = "https://github.com/shrill3713/tb-vol-scroll-2/releases";
+        private const string ReleasesApiUrl = "https://api.github.com/repos/shrill3713/tb-vol-scroll-2/releases/latest";
 
-        public static bool IsPrerelease { get => isPrerelease; set => isPrerelease = value; }
-        public static WebClient DlClient { get => dlClient; set => dlClient = value; }
+        [DataContract]
+        private sealed class Release
+        {
+            [DataMember(Name = "tag_name", IsRequired = true)] public string Tag { get; set; }
+            [DataMember(Name = "draft", IsRequired = true)] public bool Draft { get; set; }
+            [DataMember(Name = "prerelease", IsRequired = true)] public bool Prerelease { get; set; }
+        }
 
-        public static async Task<(bool, string)> CheckForUpdates()
+        // Shared with the cross-platform checks; compare versions numerically, never lexically.
+        internal static UpdateCheckResult ParseRelease(string json, Version current)
         {
             try
             {
-                dlClient = new WebClient() { Headers = { "user-agent: okhttp" } };
-                var json = await dlClient.DownloadStringTaskAsync(releasesApiUrl);
-                var jsonReader = JsonReaderWriterFactory.CreateJsonReader(Encoding.UTF8.GetBytes(json), new System.Xml.XmlDictionaryReaderQuotas());
-                var jsonRoot = XElement.Load(jsonReader);
-
-                latestVersion = jsonRoot.XPathSelectElement("//tag_name").Value;
-                curVersion = Application.ProductVersion;
-                isPrerelease = Convert.ToBoolean(jsonRoot.XPathSelectElement("//prerelease").Value);
-                if (string.Compare(latestVersion, curVersion) != 0)
-                {
-                    XElement assetsEle = jsonRoot.XPathSelectElement("//assets[1]");
-                    exeUrl = assetsEle.XPathSelectElement("//browser_download_url").Value;
-                    return (true, latestVersion);
-                }
-                else
-                {
-                    return (true, null);
-                }
+                Release release;
+                using (var stream = new MemoryStream(Encoding.UTF8.GetBytes(json)))
+                    release = (Release)new DataContractJsonSerializer(typeof(Release)).ReadObject(stream);
+                Version latest;
+                if (release == null || release.Draft || release.Prerelease ||
+                    string.IsNullOrWhiteSpace(release.Tag) ||
+                    !Version.TryParse(release.Tag.TrimStart('v', 'V'), out latest))
+                    return new UpdateCheckResult(UpdateStatus.Failed);
+                latest = NormalizeVersion(latest);
+                return new UpdateCheckResult(latest > NormalizeVersion(current)
+                    ? UpdateStatus.Available : UpdateStatus.Current, latest.ToString(3));
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is SerializationException || ex is ArgumentException || ex is System.Xml.XmlException)
             {
-                return (false, ex.ToString());
+                return new UpdateCheckResult(UpdateStatus.Failed);
             }
         }
 
-        public static async Task DownloadUpdate()
+        private static Version NormalizeVersion(Version version)
         {
-            await dlClient.DownloadFileTaskAsync(new Uri(exeUrl), tmpExePath);
+            return new Version(version.Major, version.Minor, Math.Max(0, version.Build), Math.Max(0, version.Revision));
         }
 
-        public static void UpdateExecutable()
+        public static async Task<UpdateCheckResult> CheckForUpdates()
         {
-            string updateCmdStr = Properties.Resources.UpdateCmd;
-            updateCmdStr = updateCmdStr.Replace("[SELFEXE]", Path.GetFileName(selfExe));
-            updateCmdStr = updateCmdStr.Replace("[SELF]", selfExe);
-            updateCmdStr = updateCmdStr.Replace("[TEMP]", tmpExePath);
-            File.WriteAllText(tmpBatPath, updateCmdStr);
-
-            ProcessStartInfo startInfo = new ProcessStartInfo(tmpBatPath)
+            try
             {
-                CreateNoWindow = true,
-                UseShellExecute = false,
-                WorkingDirectory = Path.GetDirectoryName(tmpBatPath)
-            };
-            Globals.MainForm.TrayNotifyIcon.Visible = false;
-            Globals.MainForm.TrayNotifyIcon.Dispose();
-            Process.Start(startInfo);
+                using (var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) })
+                {
+                    client.DefaultRequestHeaders.UserAgent.ParseAdd("tb-vol-scroll-2/4.2.0");
+                    using (var response = await client.GetAsync(ReleasesApiUrl).ConfigureAwait(false))
+                    {
+                        if (response.StatusCode == HttpStatusCode.NotFound)
+                            return new UpdateCheckResult(UpdateStatus.NoReleases);
+                        if (!response.IsSuccessStatusCode)
+                            return new UpdateCheckResult(UpdateStatus.Failed);
+                        return ParseRelease(await response.Content.ReadAsStringAsync().ConfigureAwait(false),
+                            Assembly.GetExecutingAssembly().GetName().Version);
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException)
+            {
+                return new UpdateCheckResult(UpdateStatus.Failed);
+            }
         }
-
     }
 }

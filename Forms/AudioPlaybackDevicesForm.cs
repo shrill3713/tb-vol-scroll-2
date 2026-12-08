@@ -23,6 +23,8 @@ namespace tb_vol_scroll.Forms
         public AudioPlaybackDevicesForm()
         {
             InitializeComponent();
+            Localization.PrepareDialog(this);
+            Localization.Register(this, ApplyLanguage);
             //Utils.SetWindowTheme(DevicesListView.Handle, "Explorer", null);
 
         }
@@ -83,8 +85,8 @@ namespace tb_vol_scroll.Forms
                         Text = d.FullName
                     };
                     deviceItem.SubItems.Add($"{(int)Math.Round(d.Volume)}%");
-                    deviceItem.SubItems.Add(d.IsDefaultDevice ? "Yes" : "No");
-                    deviceItem.SubItems.Add(d.IsMuted ? "Yes" : "No");
+                    deviceItem.SubItems.Add(d.IsDefaultDevice ? Localization.Get("Yes") : Localization.Get("No"));
+                    deviceItem.SubItems.Add(d.IsMuted ? Localization.Get("Yes") : Localization.Get("No"));
                     deviceItem.BackColor = d.IsDefaultDevice ? Color.FromArgb(225, 255, 225) : Color.White;
                     deviceItem.Tag = d;
                     deviceListViewItem.Add(deviceItem);
@@ -93,10 +95,23 @@ namespace tb_vol_scroll.Forms
             Utils.InvokeIfRequired(this, () =>
             {
                 DevicesListView.Items.AddRange(deviceListViewItem.ToArray());
-                bool hasScrollBars = DevicesListView.ClientSize.Height < (DevicesListView.Items.Count + 1) * DevicesListView.Items[0].Bounds.Height;
-                DevicesListView.Columns[0].Width = DevicesListView.Width - (60 * 3) - (hasScrollBars ? 25 : 0);
+                FitDeviceColumns();
                 RefreshButton.Enabled = true;
             });
+        }
+
+        private void FitDeviceColumns()
+        {
+            int usedWidth = SystemInformation.VerticalScrollBarWidth + 4;
+            for (int index = 1; index < DevicesListView.Columns.Count; index++)
+            {
+                int textWidth = TextRenderer.MeasureText(DevicesListView.Columns[index].Text, DevicesListView.Font).Width;
+                textWidth = Math.Max(textWidth, TextRenderer.MeasureText(Localization.Get("Yes"), DevicesListView.Font).Width);
+                textWidth = Math.Max(textWidth, TextRenderer.MeasureText(Localization.Get("No"), DevicesListView.Font).Width);
+                DevicesListView.Columns[index].Width = Math.Max(60, textWidth + 12);
+                usedWidth += DevicesListView.Columns[index].Width;
+            }
+            DevicesListView.Columns[0].Width = Math.Max(120, DevicesListView.ClientSize.Width - usedWidth);
         }
 
         private async void SetDefaultButton_Click(object sender, EventArgs e)
@@ -121,8 +136,8 @@ namespace tb_vol_scroll.Forms
                     if (audioDevices.Contains(deviceItem.Tag))
                     {
                         deviceItem.SubItems[1].Text = $"{(int)Math.Round(((CoreAudioDevice)deviceItem.Tag).Volume)}%";
-                        deviceItem.SubItems[2].Text = ((CoreAudioDevice)deviceItem.Tag).IsDefaultDevice ? "Yes" : "No";
-                        deviceItem.SubItems[3].Text = ((CoreAudioDevice)deviceItem.Tag).IsMuted ? "Yes" : "No";
+                        deviceItem.SubItems[2].Text = ((CoreAudioDevice)deviceItem.Tag).IsDefaultDevice ? Localization.Get("Yes") : Localization.Get("No");
+                        deviceItem.SubItems[3].Text = ((CoreAudioDevice)deviceItem.Tag).IsMuted ? Localization.Get("Yes") : Localization.Get("No");
                         deviceItem.BackColor = ((CoreAudioDevice)deviceItem.Tag).IsDefaultDevice ? Color.FromArgb(225, 255, 225) : Color.White;
                     }
                     else
@@ -138,8 +153,8 @@ namespace tb_vol_scroll.Forms
                             Text = device.FullName
                         };
                         deviceItem.SubItems.Add($"{(int)Math.Round(device.Volume)}%");
-                        deviceItem.SubItems.Add(device.IsDefaultDevice ? "Yes" : "No");
-                        deviceItem.SubItems.Add(device.IsMuted ? "Yes" : "No");
+                        deviceItem.SubItems.Add(device.IsDefaultDevice ? Localization.Get("Yes") : Localization.Get("No"));
+                        deviceItem.SubItems.Add(device.IsMuted ? Localization.Get("Yes") : Localization.Get("No"));
                         deviceItem.BackColor = device.IsDefaultDevice ? Color.FromArgb(230, 255, 230) : Color.White;
                         deviceItem.Tag = device;
                         DevicesListView.Items.Add(deviceItem);

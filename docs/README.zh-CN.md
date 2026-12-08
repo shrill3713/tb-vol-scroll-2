@@ -1,0 +1,36 @@
+# tb-vol-scroll-2 — Multilingual
+
+[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md)
+
+这是 [dvingerh/tb-vol-scroll](https://github.com/dvingerh/tb-vol-scroll) 的非官方多语言延续版本。在 Windows 任务栏上滚动鼠标滚轮即可调节音量。
+
+## 下载与要求
+
+**[下载与候选版本](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows 验收清单（英文）](ACCEPTANCE.md) · [4.2.0 发行说明](RELEASE-NOTES-4.2.0.md)
+
+4.2.0 在 Intel 和 ARM 验收通过前属于候选版本。目标为原生 x64 和 ARM64；编译成功不代表已验证兼容性。
+
+需要 **Windows 11 和 .NET Framework 4.8.1**。下载便携 ZIP，完整解压到可写文件夹，运行 **`tb-vol-scroll-2.exe`**。请保留所有随附文件，并先退出原版程序。无需安装。
+
+## 使用方法
+
+- 在任务栏上滚动鼠标滚轮调节音量。
+- 在设置中启用可选快捷键：**Ctrl** 切换静音，**Alt** 使用精细音量调节，**Shift** 切换播放设备。
+- 右键点击托盘图标，可打开播放设备、Windows 音量混音器、音量滑块及外观和行为设置。
+- 如需登录时启动，打开“选项 → 打开启动目录”，为已解压的程序创建快捷方式。`trayless` 参数可隐藏托盘图标。
+
+## 语言
+
+打开“选项 → 设置 → 语言”，选择 English、简体中文、繁體中文、日本語、한국어 或 Русский，然后点击“应用”。界面立即更新，并保存选择。关闭设置时未应用的更改会丢弃；恢复默认值后应用会切换为英语。缺失、空白或不支持的翻译回退为英语。
+
+设备名称、字体名称和 Windows 系统对话框由 Windows 决定。翻译为草稿，欢迎反馈措辞。
+
+## 设置与更新
+
+此分支使用独立设置，首次启动使用默认值，不导入或修改原版偏好设置。用户点击检查更新时，仅访问此分支的 GitHub 稳定版本。更新需手动进行：打开发行页面、退出程序并替换解压文件。程序不会下载或替换可执行文件。离线检查不影响正常使用。
+
+## 致谢
+
+原作者：**Dirk Vingerhoeds**。保留上游历史和 [MIT 许可证](../LICENSE)。另感谢 Franz Alex Gaisie-Essilfie 的 Taskbar.cs、umaranis 的 CustomFontDialog，以及 AudioSwitcher 和 MouseKeyHook 项目。随附组件的声明保留在发行包中。
+
+[构建与翻译贡献说明（英文）](DEVELOPMENT.md)。

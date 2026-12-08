@@ -1,4 +1,4 @@
-﻿
+
 namespace tb_vol_scroll.Forms
 {
     partial class UpdateForm
@@ -59,7 +59,7 @@ namespace tb_vol_scroll.Forms
             this.DownloadButton.Name = "DownloadButton";
             this.DownloadButton.Size = new System.Drawing.Size(202, 25);
             this.DownloadButton.TabIndex = 12;
-            this.DownloadButton.Text = "Download && Install";
+            this.DownloadButton.Text = "Download manually";
             this.DownloadButton.UseVisualStyleBackColor = true;
             this.DownloadButton.Click += new System.EventHandler(this.DownloadButton_Click);
             // 
@@ -121,7 +121,7 @@ namespace tb_vol_scroll.Forms
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Update (tb-vol-scroll)";
+            this.Text = "Update (tb-vol-scroll-2 — Multilingual)";
             this.Deactivate += new System.EventHandler(this.UpdateForm_Deactivate);
             this.Shown += new System.EventHandler(this.UpdateForm_Shown);
             this.ResumeLayout(false);

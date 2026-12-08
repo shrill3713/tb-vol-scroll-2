@@ -1,4 +1,4 @@
-﻿
+
 using tb_vol_scroll.Classes.ControlsEx;
 
 namespace tb_vol_scroll.Forms
@@ -1013,7 +1013,7 @@ namespace tb_vol_scroll.Forms
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Configuration (tb-vol-scroll)";
+            this.Text = "Configuration (tb-vol-scroll-2 — Multilingual)";
             this.Deactivate += new System.EventHandler(this.ConfigurationForm_Deactivate);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ConfigurationForm_FormClosing);
             this.Load += new System.EventHandler(this.ConfigurationForm_Load);
