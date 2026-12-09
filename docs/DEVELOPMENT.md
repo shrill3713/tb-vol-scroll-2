@@ -15,6 +15,14 @@ The application stays on .NET Framework; .NET 10 is only a test tool. Release ou
 
 Catalogs are embedded from `Classes/Localization/*.xml`. English strings are keys. Keep matching keys, preserve format placeholders, and run the checks after changing any text. UI bindings are separate from designer files; runtime messages use `Localization.Get` or `Localization.Format`. Windows supplies native dialog labels, installed fonts, and device names.
 
+## Documentation translations
+
+English is the source of truth for the README and release notes. Whenever English content changes:
+
+- Update all five corresponding translations (Simplified Chinese, Traditional Chinese, Japanese, Korean, and Russian) in the same change. Keep README content, section order, language navigation, links, requirements, and feature details aligned with the current English README; adjust relative links for each file's location.
+- Update every translated section of the affected release-note file and, when publishing or editing GitHub release notes, every language section of that release. Match the English points and level of detail, including additions and removals.
+- Compare each complete translation with the final English version before considering the change complete. Verify link destinations, shortcuts, numeric values, compatibility wording, and translation-review notices. After publication, reread the affected GitHub pages to confirm all languages were updated.
+
 ## Candidate and stable releases
 
 CI builds and packages a portable ZIP plus its SHA-256 hash. Download a candidate from Actions, or publish the identical artifact as a GitHub prerelease. The first candidate uses tag `v4.2.0-rc.1`, while assembly/file version remains `4.2.0.0` for the final binary. App update checks exclude prereleases.
