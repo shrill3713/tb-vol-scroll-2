@@ -1,6 +1,6 @@
-# 4.2.0 candidate acceptance
+# Windows release acceptance
 
-Stable publication is pending user results on an Intel Windows 11 PC and Windows 11 ARM in Parallels on an Apple Silicon Mac. Record candidate tag, commit, ZIP SHA-256, Windows version, and results below. A VM validates the guest environment; it does not establish coverage of all ARM hardware or audio drivers.
+Confirmed support is for Intel/AMD PCs (x86-based) running 64-bit Windows 11. Record candidate tag, commit, ZIP SHA-256, Windows version, and results below for future release validation. ARM is unsupported; optional ARM feedback is welcome through [GitHub Issues](https://github.com/shrill3713/tb-vol-scroll-2/issues), but ARM testing is not a release requirement.
 
 ## Verify the downloaded executable
 
@@ -11,9 +11,9 @@ Start-Process .\tb-vol-scroll-2.exe -ArgumentList '--diagnostics', 'runtime.txt'
 Get-Content .\runtime.txt
 ```
 
-On Intel, expect `Process architecture: x64`; on Windows ARM, expect `Process architecture: ARM64`. Both must say `Native execution: True` and `64-bit process: True`. Save the output with your results. Run the ordinary app afterward. Do not run the original and fork together because both would handle the same scroll event.
+On supported Intel/AMD PCs, expect `Process architecture: x64`. Diagnostics must also say `Native execution: True` and `64-bit process: True`. Save the output with your results. Run the ordinary app afterward. Do not run the original and fork together because both would handle the same scroll event.
 
-## On both machines
+## On supported Intel/AMD PCs
 
 - Start from the extracted folder with no installed development tools. Confirm startup, tray menu, and clean exit.
 - Confirm the settings path in diagnostics belongs to tb-vol-scroll-2. Existing original-app preferences must remain untouched; the fork begins with defaults.
@@ -29,7 +29,10 @@ On Intel, expect `Process architecture: x64`; on Windows ARM, expect `Process ar
 
 | Environment | Candidate / commit / ZIP SHA-256 | Windows version | Native process | Functional and language checks | Tester / date |
 | --- | --- | --- | --- | --- | --- |
-| Intel PC | Pending | Pending | Pending | Pending | Pending |
-| Parallels Windows ARM | Pending | Pending | Pending | Pending | Pending |
+| Intel/AMD PC, 64-bit Windows 11 | Pending | Pending | Pending | Pending | Pending |
 
-Resolve failures and repeat affected checks on a new candidate. Publish 4.2.0 stable only after both rows pass, promoting the exact tested ZIP without rebuilding.
+Resolve failures and repeat affected checks on a new candidate. Publish a stable release only after the supported-platform checks pass, promoting the exact tested ZIP without rebuilding.
+
+## Unsupported ARM observation
+
+On 9 December 2026, testing in Parallels Desktop 27.1.0 (58756) on Windows ARM found that HDMI TV loudness did not follow the Windows master volume; only mute worked. This also occurred with tb-vol-scroll closed, with Mac volume synchronization disabled, and across Windows Media Player 11.2610.5.0, VLC, and another media player. The player’s own volume control worked. The cursor indicator was subsequently reported to work normally with and without HDMI. This observation does not establish the cause or demonstrate a general problem on physical Windows ARM PCs. ARM may work in some setups, but is not supported.

@@ -1,14 +1,16 @@
 # tb-vol-scroll-2 — Multilingual
 
+Windows에서 “딩” 알림음 없이 조용하게 음량을 조절하는 가장 간단하고 빠른 방법입니다.
+
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md)
 
 [dvingerh/tb-vol-scroll](https://github.com/dvingerh/tb-vol-scroll)을 이어가는 비공식 다국어 버전입니다. Windows 작업 표시줄 위에서 마우스 휠을 굴려 음량을 조절합니다.
 
 ## 다운로드 및 요구 사항
 
-**[다운로드 및 후보 빌드](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows 검증 목록(영문)](ACCEPTANCE.md) · [4.2.0 릴리스 노트](RELEASE-NOTES-4.2.0.md)
+**[다운로드](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows 검증 목록(영문)](ACCEPTANCE.md) · [4.2.0 릴리스 노트](RELEASE-NOTES-4.2.0.md)
 
-4.2.0은 Intel 및 ARM 검증이 끝날 때까지 후보 버전입니다. 네이티브 x64 및 ARM64 실행을 목표로 하며 빌드 성공만으로 호환성을 확인할 수는 없습니다.
+64비트 Windows 11을 실행하는 Intel/AMD PC(x86 계열)에서 작동을 확인했습니다. ARM은 지원하지 않지만 일부 환경에서는 작동할 수 있습니다. ARM에서 사용해 보셨다면 [GitHub Issues](https://github.com/shrill3713/tb-vol-scroll-2/issues)를 통해 경험을 공유해 주세요.
 
 **Windows 11 및 .NET Framework 4.8.1**이 필요합니다. 포터블 ZIP 전체를 쓰기 가능한 폴더에 풀고 **`tb-vol-scroll-2.exe`**를 실행하세요. 동봉 파일을 함께 보관하고 기존 앱을 먼저 종료하세요. 설치 프로그램은 필요하지 않습니다.
 

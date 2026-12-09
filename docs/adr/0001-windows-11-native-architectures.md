@@ -1,7 +1,5 @@
-# Retain WinForms and use .NET Framework 4.8.1 for native Windows architectures
+# Retain WinForms and .NET Framework 4.8.1 for 64-bit Windows 11
 
-The fork targets Windows 11 on x64 and ARM64 while preserving the original audio and scrolling behavior. We retain WinForms and move to .NET Framework 4.8.1 with AnyCPU and 32-bit preference disabled: the bundled audio and input libraries are managed IL, so a migration to modern .NET is not necessary to pursue native ARM64 execution. Pointer-sized interop must be audited and the packaged executable must demonstrate native execution and working audio/input on both architectures before stable publication; an AnyCPU build alone is insufficient evidence.
+The fork retains WinForms and .NET Framework 4.8.1 with AnyCPU and 32-bit preference disabled, preserving the existing audio and scrolling behavior without requiring a migration to modern .NET. Confirmed support is limited to Intel/AMD PCs (x86-based) running 64-bit Windows 11; older Windows versions and 32-bit Windows are outside the supported baseline. An AnyCPU build alone does not establish compatibility with another processor architecture.
 
-This intentionally drops older Windows from the supported baseline. A future move to modern .NET should be driven by maintenance or functional needs rather than assumed necessary for ARM support.
-
-Reference: https://learn.microsoft.com/en-us/windows/arm/add-arm-support
+ARM is not supported, although the app may work on some setups; feedback is welcome through [GitHub Issues](https://github.com/shrill3713/tb-vol-scroll-2/issues). The earlier native ARM64 target has been withdrawn because compatibility has not been confirmed. Parallels HDMI testing exposed a Windows master-volume limitation that also occurred with this app closed; this does not prove a general Windows ARM defect. ARM testing is optional and does not gate releases. See [acceptance observations](../ACCEPTANCE.md#unsupported-arm-observation).

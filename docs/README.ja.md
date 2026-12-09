@@ -1,14 +1,16 @@
 # tb-vol-scroll-2 — Multilingual
 
+Windowsで「ポン」という通知音を鳴らさず、静かに音量を調整する最も簡単で素早い方法です。
+
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md)
 
 [dvingerh/tb-vol-scroll](https://github.com/dvingerh/tb-vol-scroll) を引き継ぐ非公式の多言語版です。Windows のタスクバー上でマウスホイールを回して音量を調整できます。
 
 ## ダウンロードと要件
 
-**[ダウンロード・候補版](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows 動作確認表（英語）](ACCEPTANCE.md) · [4.2.0 リリースノート](RELEASE-NOTES-4.2.0.md)
+**[ダウンロード](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows 動作確認表（英語）](ACCEPTANCE.md) · [4.2.0 リリースノート](RELEASE-NOTES-4.2.0.md)
 
-4.2.0 は Intel と ARM の動作確認が完了するまで候補版です。x64 と ARM64 のネイティブ実行を目標としています。ビルド成功だけでは互換性は確認できません。
+64ビット版Windows 11を搭載したIntel/AMD PC（x86系）で動作を確認しています。ARMはサポート対象外ですが、環境によっては動作する場合があります。ARMで試した方は、[GitHub Issues](https://github.com/shrill3713/tb-vol-scroll-2/issues)で使用状況をお知らせください。
 
 **Windows 11 と .NET Framework 4.8.1** が必要です。ポータブル ZIP を書き込み可能なフォルダーにすべて展開し、**`tb-vol-scroll-2.exe`** を実行してください。付属ファイルは同じ場所に保管し、元のアプリは先に終了してください。インストールは不要です。
 

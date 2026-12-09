@@ -1,14 +1,16 @@
 # tb-vol-scroll-2 — Multilingual
 
+在 Windows 上静默调节音量的最简单、快捷方式，不会发出“叮”的提示音。
+
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md)
 
 这是 [dvingerh/tb-vol-scroll](https://github.com/dvingerh/tb-vol-scroll) 的非官方多语言延续版本。在 Windows 任务栏上滚动鼠标滚轮即可调节音量。
 
 ## 下载与要求
 
-**[下载与候选版本](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows 验收清单（英文）](ACCEPTANCE.md) · [4.2.0 发行说明](RELEASE-NOTES-4.2.0.md)
+**[下载](https://github.com/shrill3713/tb-vol-scroll-2/releases)** · [Windows 验收清单（英文）](ACCEPTANCE.md) · [4.2.0 发行说明](RELEASE-NOTES-4.2.0.md)
 
-4.2.0 在 Intel 和 ARM 验收通过前属于候选版本。目标为原生 x64 和 ARM64；编译成功不代表已验证兼容性。
+已确认可在运行 64 位 Windows 11 的 Intel/AMD 电脑（x86 架构）上使用。不支持 ARM，但在某些配置上可能可以运行。如果您尝试在 ARM 上使用，请通过 [GitHub Issues](https://github.com/shrill3713/tb-vol-scroll-2/issues) 分享使用体验。
 
 需要 **Windows 11 和 .NET Framework 4.8.1**。下载便携 ZIP，完整解压到可写文件夹，运行 **`tb-vol-scroll-2.exe`**。请保留所有随附文件，并先退出原版程序。无需安装。
 

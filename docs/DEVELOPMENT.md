@@ -9,7 +9,7 @@ msbuild tb-vol-scroll.sln /p:Configuration=Release /m
 powershell -File scripts/Package.ps1
 ```
 
-The application stays on .NET Framework; .NET 10 is only a test tool. Release output is AnyCPU with `Prefer32Bit=false`. An IL-only PE file may report an x86 machine header while still running natively on ARM64. Check the CLI flags and actual running process, not the PE machine field alone.
+The application stays on .NET Framework; .NET 10 is only a test tool. Release output is AnyCPU with `Prefer32Bit=false`. Confirmed support is for Intel/AMD PCs (x86-based) running 64-bit Windows 11. An IL-only PE file may report an x86 machine header while running as a 64-bit process. AnyCPU is a build setting, not a compatibility guarantee. ARM is unsupported, although the app may work on some setups; feedback is welcome through [GitHub Issues](https://github.com/shrill3713/tb-vol-scroll-2/issues). Check the CLI flags and actual running process, not the PE machine field alone.
 
 ## Translations
 
@@ -19,4 +19,4 @@ Catalogs are embedded from `Classes/Localization/*.xml`. English strings are key
 
 CI builds and packages a portable ZIP plus its SHA-256 hash. Download a candidate from Actions, or publish the identical artifact as a GitHub prerelease. The first candidate uses tag `v4.2.0-rc.1`, while assembly/file version remains `4.2.0.0` for the final binary. App update checks exclude prereleases.
 
-Stable publication requires the checklist in [ACCEPTANCE.md](ACCEPTANCE.md), recorded results for both architectures, and matching ZIP hashes. Tag the tested commit as `v4.2.0`; upload the tested ZIP and checksum without rebuilding. Use the six-language release notes, removing the candidate-status paragraph only when acceptance is complete. If code or packaged files change, create another candidate and repeat affected checks. Never publish a stable build solely because CI passed.
+Stable publication requires the checklist in [ACCEPTANCE.md](ACCEPTANCE.md), recorded results on supported Intel/AMD PCs running 64-bit Windows 11, and matching ZIP hashes. Tag the tested commit as `v4.2.0`; upload the tested ZIP and checksum without rebuilding. Use the six-language release notes, removing the candidate-status paragraph only when acceptance is complete. If code or packaged files change, create another candidate and repeat affected checks. ARM testing is optional and is not a release requirement. Never publish a stable build solely because CI passed.
