@@ -1,6 +1,6 @@
 # tb-vol-scroll-2
 
-Simplest and quickest way to adjust volume on Windows.
+The simplest and quickest way to adjust volume silently on Windows, without the “ding” notification sound.
 
 A simple, customizable utility that lets you adjust volume by scrolling the mouse wheel while your cursor is over the Windows taskbar.
 
@@ -15,7 +15,7 @@ With your cursor over the taskbar:
 
 ALT is enabled by default. Enable CTRL and SHIFT in Configuration. Volume steps are customizable; below 10%, scrolling uses 1% steps by default.
 
-Also works when your PC is connected to a large TV via HDMI.
+HDMI TV volume adjustment has been confirmed on Intel/AMD PCs (x86-based) running 64-bit Windows 11.
 
 ### Volume control
 
@@ -31,7 +31,9 @@ Choose from six interface languages in **Options → Configuration → Language*
 
 [Download the portable ZIP](https://github.com/shrill3713/tb-vol-scroll-2/releases).
 
-Requires **Windows 11 and .NET Framework 4.8.1**.
+Requires **64-bit Windows 11 and .NET Framework 4.8.1**.
+
+Confirmed on Intel/AMD PCs (x86-based) running 64-bit Windows 11. ARM is not supported, but the app may work on some setups. If you try it on ARM, please share your experience through [GitHub Issues](https://github.com/shrill3713/tb-vol-scroll-2/issues).
 
 Volume control works offline. An internet connection is only needed when you manually check for updates.
 
