@@ -1,5 +1,7 @@
 # tb-vol-scroll-2
 
+[English](README.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Русский](docs/README.ru.md)
+
 The simplest and quickest way to adjust volume silently on Windows, without the “ding” notification sound.
 
 A simple, customizable utility that lets you adjust volume by scrolling the mouse wheel while your cursor is over the Windows taskbar.
