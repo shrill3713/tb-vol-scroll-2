@@ -71,15 +71,15 @@ namespace tb_vol_scroll.Classes.Handlers
             {
                 using (var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) })
                 {
-                    client.DefaultRequestHeaders.UserAgent.ParseAdd("tb-vol-scroll-2/4.2.0");
+                    var version = new Version(typeof(UpdateHandler).Assembly.GetCustomAttribute<AssemblyFileVersionAttribute>().Version);
+                    client.DefaultRequestHeaders.UserAgent.ParseAdd("tb-vol-scroll-2/" + version.ToString(3));
                     using (var response = await client.GetAsync(ReleasesApiUrl).ConfigureAwait(false))
                     {
                         if (response.StatusCode == HttpStatusCode.NotFound)
                             return new UpdateCheckResult(UpdateStatus.NoReleases);
                         if (!response.IsSuccessStatusCode)
                             return new UpdateCheckResult(UpdateStatus.Failed);
-                        return ParseRelease(await response.Content.ReadAsStringAsync().ConfigureAwait(false),
-                            Assembly.GetExecutingAssembly().GetName().Version);
+                        return ParseRelease(await response.Content.ReadAsStringAsync().ConfigureAwait(false), version);
                     }
                 }
             }

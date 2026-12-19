@@ -31,6 +31,6 @@ Packaging verifies the unsigned executable, build output, and final ZIP, includi
 
 ## Candidate and stable releases
 
-CI builds and packages a portable ZIP plus its SHA-256 hash. Download a candidate from Actions, or publish the identical artifact as a GitHub prerelease. Use a tag such as `v4.2.1-rc.1` for a candidate and keep its assembly and file versions aligned with the intended stable version. App update checks exclude prereleases.
+CI builds and packages a portable ZIP plus its SHA-256 hash. Download a candidate from Actions, or publish the identical artifact as a GitHub prerelease. Use a tag such as `v4.2.1-rc.1` for a candidate and set its file and informational versions to the intended stable version. The managed assembly version stays at `4.2.0.0` to preserve the .NET Framework settings directory for an in-place update. App update checks exclude prereleases.
 
 Stable publication requires the checklist in [ACCEPTANCE.md](ACCEPTANCE.md), recorded results on supported Intel/AMD PCs running 64-bit Windows 11, and matching ZIP hashes. Tag the tested commit as `v4.2.1`; upload the tested ZIP and checksum without rebuilding. Use the six-language release notes, removing the candidate-status paragraph only when acceptance is complete. If code or packaged files change, create another candidate and repeat affected checks. ARM testing is optional and is not a release requirement. Never publish a stable build solely because CI passed.

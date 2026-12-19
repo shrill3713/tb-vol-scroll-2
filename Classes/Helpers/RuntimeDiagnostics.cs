@@ -21,7 +21,8 @@ namespace tb_vol_scroll.Classes.Helpers
                     throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
                 ushort machine = processMachine == 0 ? nativeMachine : processMachine;
                 string architecture = machine == 0xAA64 ? "ARM64" : machine == 0x8664 ? "x64" : "x86";
-                File.WriteAllText(path, "Version: " + typeof(RuntimeDiagnostics).Assembly.GetName().Version +
+                string version = FileVersionInfo.GetVersionInfo(typeof(RuntimeDiagnostics).Assembly.Location).FileVersion;
+                File.WriteAllText(path, "Version: " + version +
                     "\r\nProcess architecture: " + architecture +
                     "\r\nNative execution: " + (processMachine == 0) +
                     "\r\n64-bit process: " + Environment.Is64BitProcess + "\r\n");
