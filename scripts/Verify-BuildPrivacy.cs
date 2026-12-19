@@ -25,7 +25,7 @@ try
                 VerifyAssembly(data, name);
             else
             {
-                if (Path.GetExtension(name).ToLowerInvariant() is not (".config" or "") || name != "LICENSE" && !name.EndsWith(".exe.config"))
+                if (name is not ("LICENSE" or "tb-vol-scroll-2.exe.config"))
                     throw new InvalidDataException($"Unexpected build output: {name}.");
                 VerifyStrings(data, name);
             }
@@ -83,8 +83,8 @@ static void VerifyAssembly(byte[] data, string name)
         throw new InvalidDataException($"Expected IL-only AnyCPU code in {name}.");
 
     bool application = name == "tb-vol-scroll-2.exe";
-    if (application && (header.CertificateTableDirectory.Size != 0 || cli.StrongNameSignatureDirectory.Size != 0))
-        throw new InvalidDataException("Expected an unsigned application executable.");
+    if (header.CertificateTableDirectory.Size != 0 || application && cli.StrongNameSignatureDirectory.Size != 0)
+        throw new InvalidDataException($"Unexpected signer identity in {name}.");
 
     foreach (var entry in pe.ReadDebugDirectory())
     {
@@ -102,20 +102,28 @@ static void VerifyAssembly(byte[] data, string name)
     VerifyStrings(data, name);
 
     var metadata = pe.GetMetadataReader();
-    int dependencies = 0;
+    var dependencies = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+    if (application && metadata.AssemblyReferences.Any(handle => metadata.GetString(metadata.GetAssemblyReference(handle).Name) == "Costura"))
+        throw new InvalidDataException("The application depends on the Costura build-time assembly.");
     foreach (var handle in metadata.ManifestResources)
     {
         var resource = metadata.GetManifestResource(handle);
         string resourceName = metadata.GetString(resource.Name);
-        if (!resourceName.StartsWith("costura.", StringComparison.Ordinal) || resourceName == "costura.metadata")
+        if (!resourceName.StartsWith("costura", StringComparison.Ordinal))
             continue;
-        bool compressed = resourceName.EndsWith(".compressed", StringComparison.Ordinal);
-        string assemblyName = compressed ? resourceName["costura.".Length..^".compressed".Length] : resourceName["costura.".Length..];
-        if (!resource.Implementation.IsNil || !assemblyName.EndsWith(".dll", StringComparison.Ordinal))
+        if (!resource.Implementation.IsNil || !resourceName.StartsWith("costura.", StringComparison.Ordinal))
             throw new InvalidDataException($"Unexpected embedded dependency in {name}.");
-
         var resourceData = pe.GetSectionData(cli.ResourcesDirectory.RelativeVirtualAddress + checked((int)resource.Offset)).GetReader();
         using var contents = new MemoryStream(resourceData.ReadBytes(resourceData.ReadInt32()));
+        if (resourceName == "costura.metadata")
+        {
+            VerifyStrings(contents.ToArray(), resourceName);
+            continue;
+        }
+        bool compressed = resourceName.EndsWith(".compressed", StringComparison.Ordinal);
+        string assemblyName = compressed ? resourceName["costura.".Length..^".compressed".Length] : resourceName["costura.".Length..];
+        if (!assemblyName.EndsWith(".dll", StringComparison.Ordinal) || !dependencies.Add(assemblyName))
+            throw new InvalidDataException($"Unexpected embedded dependency in {name}.");
         if (compressed)
         {
             using var inflate = new DeflateStream(contents, CompressionMode.Decompress);
@@ -125,10 +133,9 @@ static void VerifyAssembly(byte[] data, string name)
         {
             VerifyAssembly(contents.ToArray(), assemblyName);
         }
-        dependencies++;
     }
-    if (application && dependencies == 0)
-        throw new InvalidDataException("No embedded dependencies were found.");
+    if (application && !dependencies.IsSupersetOf(new[] { "audioswitcher.audioapi.coreaudio.dll", "audioswitcher.audioapi.dll", "gma.system.mousekeyhook.dll" }))
+        throw new InvalidDataException("Expected embedded audio and mouse hook dependencies.");
     if (application)
-        Console.WriteLine($"Verified {dependencies} embedded Windows assemblies.");
+        Console.WriteLine($"Verified {dependencies.Count} embedded Windows assemblies.");
 }

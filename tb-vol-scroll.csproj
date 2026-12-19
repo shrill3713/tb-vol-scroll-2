@@ -55,9 +55,6 @@
     <Reference Include="AudioSwitcher.AudioApi.CoreAudio">
       <HintPath>Resources\AudioSwitcher.AudioApi.CoreAudio.dll</HintPath>
     </Reference>
-    <Reference Include="Costura, Version=5.7.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>packages\Costura.Fody.5.7.0\lib\netstandard1.0\Costura.dll</HintPath>
-    </Reference>
     <Reference Include="Gma.System.MouseKeyHook">
       <HintPath>Resources\Gma.System.MouseKeyHook.dll</HintPath>
     </Reference>
