@@ -24,9 +24,7 @@ namespace tb_vol_scroll.Classes.Helpers
                 File.WriteAllText(path, "Version: " + typeof(RuntimeDiagnostics).Assembly.GetName().Version +
                     "\r\nProcess architecture: " + architecture +
                     "\r\nNative execution: " + (processMachine == 0) +
-                    "\r\n64-bit process: " + Environment.Is64BitProcess +
-                    "\r\nSettings: " + System.Configuration.ConfigurationManager.OpenExeConfiguration(
-                        System.Configuration.ConfigurationUserLevel.PerUserRoamingAndLocal).FilePath + "\r\n");
+                    "\r\n64-bit process: " + Environment.Is64BitProcess + "\r\n");
             }
         }
     }

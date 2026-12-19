@@ -1,4 +1,4 @@
-name: Build multilingual release
+name: Build and audit Windows packages
 
 on:
   push:
@@ -22,27 +22,39 @@ jobs:
         run: dotnet run --project Tests/LocalizationChecks.csproj
       - name: Restore dependencies
         run: nuget restore tb-vol-scroll.sln -NonInteractive
-      - name: Build Windows application
-        run: msbuild tb-vol-scroll.sln /p:Configuration=Release /m
-      - name: Verify native x64 startup
+      - name: Build and audit Debug
         shell: pwsh
         run: |
-          $exe = Resolve-Path bin/Release/tb-vol-scroll-2.exe
-          $process = Start-Process $exe -ArgumentList '--diagnostics', 'runtime.txt' -PassThru -Wait
-          if ($process.ExitCode -ne 0) { throw 'Diagnostics failed' }
-          $report = Get-Content runtime.txt -Raw
-          Write-Output $report
-          if ($report -notmatch 'Process architecture: x64' -or $report -notmatch 'Native execution: True') {
-            throw 'Expected native x64 execution'
-          }
-      - name: Package portable release and verify AnyCPU flags
+          msbuild tb-vol-scroll.sln /p:Configuration=Debug /m
+          if ($LASTEXITCODE -ne 0) { throw 'Debug build failed.' }
+          dotnet run --file scripts/Verify-BuildPrivacy.cs -- bin/Debug
+          if ($LASTEXITCODE -ne 0) { throw 'Debug build privacy audit failed.' }
+      - name: Build Release
+        run: msbuild tb-vol-scroll.sln /p:Configuration=Release /m
+      - name: Audit Release and package portable ZIP
         shell: pwsh
         run: ./scripts/Package.ps1
+      - name: Verify native x64 startup from the portable ZIP
+        shell: pwsh
+        run: |
+          Expand-Archive artifacts/tb-vol-scroll-2-4.2.1-portable.zip packaged
+          $exe = Resolve-Path packaged/tb-vol-scroll-2.exe
+          $process = Start-Process $exe -ArgumentList '--diagnostics', 'runtime.txt' -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw 'Diagnostics failed.' }
+          $expected = @(
+            'Version: 4.2.1.0'
+            'Process architecture: x64'
+            'Native execution: True'
+            '64-bit process: True'
+          )
+          if (((Get-Content runtime.txt) -join "`n") -cne ($expected -join "`n")) {
+            throw 'Expected a path-free diagnostic report confirming native x64 execution.'
+          }
+          Get-Content runtime.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: tb-vol-scroll-2-4.2.0
+          name: tb-vol-scroll-2-4.2.1
           path: |
-            artifacts/*.zip
-            artifacts/*.sha256
-            runtime.txt
+            artifacts/tb-vol-scroll-2-4.2.1-portable.zip
+            artifacts/tb-vol-scroll-2-4.2.1-portable.zip.sha256
           if-no-files-found: error

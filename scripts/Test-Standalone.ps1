@@ -20,7 +20,7 @@ try {
     $p.Refresh()
     if ($p.HasExited) { throw "Standalone EXE exited: $($p.ExitCode)" }
     if ($p.MainWindowTitle -match 'Exception|Error|Framework') { throw "Startup dialog: $($p.MainWindowTitle)" }
-    "PASS: Actual EXE starts and stays running without config or DLL files. Window title: '$($p.MainWindowTitle)'" | Add-Content $report
+    "PASS: Actual EXE starts and stays running without config or DLL files." | Add-Content $report
 } finally { if (!$p.HasExited) { Stop-Process -Id $p.Id -Force } }
 $source = @'
 using System;
@@ -90,9 +90,9 @@ public static class StandaloneCheck {
      Assert(!(bool)Get(device,"IsMuted"), "CTRL up handler unmutes");
      Set(settings,"InterfaceLanguage","ja"); Set(settings,"NormalVolumeStep",7); Call(settings,"Save");
      Write("PASS: Settings save without app config"); result=0;
-    } catch(Exception e) { Write("FAIL: " + e.ToString()); }
+    } catch(Exception e) { Write("FAIL: " + e.GetType().Name); }
     {
-     try { if(device!=null) { await (Task)audio.GetType().GetMethod("SetDeviceVolume").Invoke(audio,new object[]{device,originalVolume}); await (Task)audio.GetType().GetMethod("SetDeviceMute").Invoke(audio,new object[]{device,originalMute}); } } catch(Exception e) { Write("RESTORE ERROR: " + e); result=1; }
+     try { if(device!=null) { await (Task)audio.GetType().GetMethod("SetDeviceVolume").Invoke(audio,new object[]{device,originalVolume}); await (Task)audio.GetType().GetMethod("SetDeviceMute").Invoke(audio,new object[]{device,originalMute}); } } catch(Exception e) { Write("RESTORE ERROR: " + e.GetType().Name); result=1; }
      if(Global("InputHandler")!=null) Call(Global("InputHandler"),"UnhookAll");
      Application.Exit();
     }
@@ -100,7 +100,7 @@ public static class StandaloneCheck {
    EventHandler idle = null; idle = delegate { Application.Idle -= idle; timer.Start(); }; Application.Idle += idle;
    app.EntryPoint.Invoke(null,new object[]{new string[0]});
    return result;
-  } catch(Exception e) { Write("FAIL: " + e.ToString()); return 1; }
+  } catch(Exception e) { Write("FAIL: " + e.GetType().Name); return 1; }
  }
 }
 '@

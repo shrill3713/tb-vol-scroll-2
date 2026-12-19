@@ -16,7 +16,7 @@ On supported Intel/AMD PCs, expect `Process architecture: x64`. Diagnostics must
 ## On supported Intel/AMD PCs
 
 - Start from the extracted folder with no installed development tools. Confirm startup, tray menu, and clean exit.
-- Confirm the settings path in diagnostics belongs to tb-vol-scroll-2. Existing original-app preferences must remain untouched; the fork begins with defaults.
+- Confirm that the diagnostics report includes only the version, process architecture, native execution status, and bitness. Verify that the fork starts with defaults on a clean profile and that original-app preferences remain untouched.
 - Scroll over the taskbar to change volume. Enable and check Ctrl mute/unmute, Alt precise mode, and Shift device switching (including first/last device and a single-device list). Check the normal step, precise threshold, inverted scrolling, and hidden-taskbar option.
 - Test playback-device list/default selection, volume slider/meter, Windows mixer, trayless launch, normal restart, and administrator restart.
 - Test status-bar/tray appearance, font and color selection, primary and secondary taskbars where available, and pointer positioning.
